@@ -6,3 +6,4 @@ data/processed/
 *.duckdb
 *.duckdb.wal
 .env
+.vscode/

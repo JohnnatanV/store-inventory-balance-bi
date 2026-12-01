@@ -1,8 +1,12 @@
 # Store Inventory Balance — End-to-End Retail BI Analytics
 
+[![Ver Dashboard Interactivo en Vivo](https://img.shields.io/badge/Streamlit-Ver%20Dashboard%20en%20Vivo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://store-inventory-balance-bi.streamlit.app/)
+
+> **Demo interactiva en vivo (sin instalación):** [https://store-inventory-balance-bi.streamlit.app/](https://store-inventory-balance-bi.streamlit.app/)
+
 Análisis integral de balance de inventario para una cadena retail de **5 tiendas (Urbanas y Suburbanas)** y **110 SKUs** durante **13 semanas (91 días: julio–octubre 2026)**.
 
-El proyecto abarca el ciclo completo de **Business Intelligence & Analytics Engineering**: auditoría de datos sucios, limpieza reproducible basada en reglas de negocio, modelado dimensional en **PostgreSQL (Star Schema)** y diseño de un **Dashboard Ejecutivo en Metabase**.
+El proyecto abarca el ciclo completo de **Business Intelligence & Analytics Engineering**: auditoría de datos sucios, limpieza reproducible basada en reglas de negocio, modelado dimensional en **PostgreSQL (Star Schema)**, **Dashboard Ejecutivo en Metabase** y **App Interactiva pública en Streamlit + DuckDB + Plotly**.
 
 ---
 
@@ -24,7 +28,7 @@ Capa Gold: Star Schema (dim_date, dim_store, dim_product, fact_inventory_daily) 
 Metabase: Executive KPI Dashboard (filtros interactivos por tienda, tipo y categoría)
 ```
 
-**Stack Open Source:** Python (`uv`, `Polars`, `DuckDB`, `SQLAlchemy`, `psycopg`), PostgreSQL 18, DBeaver, Docker Compose y Metabase.
+**Stack Open Source:** Python (`uv`, `Polars`, `DuckDB`, `Plotly`, `Streamlit`, `SQLAlchemy`, `psycopg`), PostgreSQL 18, DBeaver, Docker Compose y Metabase.
 
 ---
 
@@ -99,4 +103,7 @@ uv run python src/load_postgres.py
 # 4. Crear Modelo Estrella y vistas KPI (Silver -> Gold)
 psql -U johnnatan -d bi_db -h localhost -f sql/01_star_schema.sql
 psql -U johnnatan -d bi_db -h localhost -f sql/02_kpi_views.sql
+
+# 5. Ejecutar el dashboard interactivo localmente (opcional)
+uv run streamlit run app.py
 ```
